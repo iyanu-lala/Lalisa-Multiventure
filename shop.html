@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Lalisa Multiventures</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f6f4ef; }
+    .my-navbar, .my-footer { background-color: #0b4d3b; }
+    .my-navbar .nav-link:hover, .my-footer a:hover { color: #ffc857; }
+    .my-footer, .my-footer a { color: #dce7e2; }
+    .btn-hero { background-color: #0b4d3b; color: white; border-radius: 50px; }
+    .btn-hero:hover { background-color: #ffc857; color: #0b4d3b; }
+    .card { border: 0; border-radius: 18px; overflow: hidden; transition: .25s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(11,77,59,.2) !important; }
+    .card-body { display: flex; flex-direction: column; }
+    .card-body h2 { color: #0b4d3b; font-weight: 700; }
+    .card-body .btn { margin-top: auto; }
+    .category-img { height: 230px; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark my-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Lalisa Multiventures</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>Our products</h1>
+      <button class="btn btn-hero" data-bs-toggle="offcanvas" data-bs-target="#cart">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+
+    <select id="size-filter" class="form-select w-auto mb-4" aria-label="Filter by size">
+      <option value="all">All products</option>
+      <optgroup label="2½ft (student)">
+        <option value="2.5">All 2½ft</option>
+        <option value="2.5x6">2½ft by 6 inches</option>
+        <option value="2.5x8">2½ft by 8 inches</option>
+        <option value="2.5x10">2½ft by 10 inches</option>
+        <option value="2.5x12">2½ft by 12 inches</option>
+        <option value="2.5x14">2½ft by 14 inches</option>
+        <option value="2.5x16">2½ft by 16 inches</option>
+        <option value="2.5x18">2½ft by 18 inches</option>
+        <option value="2.5x20">2½ft by 20 inches</option>
+      </optgroup>
+      <optgroup label="3ft">
+        <option value="3">All 3ft</option>
+        <option value="3x6">3ft by 6 inches</option>
+        <option value="3x8">3ft by 8 inches</option>
+        <option value="3x10">3ft by 10 inches</option>
+        <option value="3x12">3ft by 12 inches</option>
+        <option value="3x14">3ft by 14 inches</option>
+        <option value="3x16">3ft by 16 inches</option>
+        <option value="3x18">3ft by 18 inches</option>
+        <option value="3x20">3ft by 20 inches</option>
+      </optgroup>
+      <optgroup label="4½ft">
+        <option value="4.5">All 4½ft</option>
+        <option value="4.5x6">4½ft by 6 inches</option>
+        <option value="4.5x8">4½ft by 8 inches</option>
+        <option value="4.5x10">4½ft by 10 inches</option>
+        <option value="4.5x12">4½ft by 12 inches</option>
+        <option value="4.5x14">4½ft by 14 inches</option>
+        <option value="4.5x16">4½ft by 16 inches</option>
+        <option value="4.5x18">4½ft by 18 inches</option>
+        <option value="4.5x20">4½ft by 20 inches</option>
+      </optgroup>
+      <optgroup label="6ft by 6ft">
+        <option value="6x6">All 6ft by 6ft</option>
+        <option value="6x6x6">6ft by 6ft by 6 inches</option>
+        <option value="6x6x8">6ft by 6ft by 8 inches</option>
+        <option value="6x6x10">6ft by 6ft by 10 inches</option>
+        <option value="6x6x12">6ft by 6ft by 12 inches</option>
+        <option value="6x6x14">6ft by 6ft by 14 inches</option>
+        <option value="6x6x16">6ft by 6ft by 16 inches</option>
+        <option value="6x6x18">6ft by 6ft by 18 inches</option>
+        <option value="6x6x20">6ft by 6ft by 20 inches</option>
+      </optgroup>
+      <optgroup label="6ft by 7ft">
+        <option value="6x7">All 6ft by 7ft</option>
+        <option value="6x7x6">6ft by 7ft by 6 inches</option>
+        <option value="6x7x8">6ft by 7ft by 8 inches</option>
+        <option value="6x7x10">6ft by 7ft by 10 inches</option>
+        <option value="6x7x12">6ft by 7ft by 12 inches</option>
+        <option value="6x7x14">6ft by 7ft by 14 inches</option>
+        <option value="6x7x16">6ft by 7ft by 16 inches</option>
+        <option value="6x7x18">6ft by 7ft by 18 inches</option>
+        <option value="6x7x20">6ft by 7ft by 20 inches</option>
+      </optgroup>
+    </select>
+
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x6-normal.jpg" class="card-img-top category-img" alt="2½ft by 6 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 6 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 6 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x6-ortho.jpg" class="card-img-top category-img" alt="2½ft by 6 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 6 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 6 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x6-semi.jpg" class="card-img-top category-img" alt="2½ft by 6 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 6 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 6 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x8-normal.jpg" class="card-img-top category-img" alt="2½ft by 8 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 8 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 8 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x8-ortho.jpg" class="card-img-top category-img" alt="2½ft by 8 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 8 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 8 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x8-semi.jpg" class="card-img-top category-img" alt="2½ft by 8 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 8 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 8 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x10-normal.jpg" class="card-img-top category-img" alt="2½ft by 10 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 10 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 10 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x10-ortho.jpg" class="card-img-top category-img" alt="2½ft by 10 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 10 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 10 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x10-semi.jpg" class="card-img-top category-img" alt="2½ft by 10 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 10 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 10 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x12-normal.jpg" class="card-img-top category-img" alt="2½ft by 12 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 12 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 12 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x12-ortho.jpg" class="card-img-top category-img" alt="2½ft by 12 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 12 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 12 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x12-semi.jpg" class="card-img-top category-img" alt="2½ft by 12 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 12 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 12 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x14-normal.jpg" class="card-img-top category-img" alt="2½ft by 14 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 14 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 14 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x14-ortho.jpg" class="card-img-top category-img" alt="2½ft by 14 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 14 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 14 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x14-semi.jpg" class="card-img-top category-img" alt="2½ft by 14 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 14 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 14 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x16-normal.jpg" class="card-img-top category-img" alt="2½ft by 16 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 16 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 16 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x16-ortho.jpg" class="card-img-top category-img" alt="2½ft by 16 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 16 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 16 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x16-semi.jpg" class="card-img-top category-img" alt="2½ft by 16 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 16 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 16 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x18-normal.jpg" class="card-img-top category-img" alt="2½ft by 18 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 18 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 18 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x18-ortho.jpg" class="card-img-top category-img" alt="2½ft by 18 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 18 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 18 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x18-semi.jpg" class="card-img-top category-img" alt="2½ft by 18 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 18 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 18 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x20-normal.jpg" class="card-img-top category-img" alt="2½ft by 20 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 20 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 20 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x20-ortho.jpg" class="card-img-top category-img" alt="2½ft by 20 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 20 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 20 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="2.5x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2.5x20-semi.jpg" class="card-img-top category-img" alt="2½ft by 20 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">2½ft by 20 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="2½ft by 20 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x6-normal.jpg" class="card-img-top category-img" alt="3ft by 6 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 6 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 6 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x6-ortho.jpg" class="card-img-top category-img" alt="3ft by 6 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 6 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 6 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x6-semi.jpg" class="card-img-top category-img" alt="3ft by 6 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 6 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 6 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x8-normal.jpg" class="card-img-top category-img" alt="3ft by 8 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 8 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 8 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x8-ortho.jpg" class="card-img-top category-img" alt="3ft by 8 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 8 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 8 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x8-semi.jpg" class="card-img-top category-img" alt="3ft by 8 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 8 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 8 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x10-normal.jpg" class="card-img-top category-img" alt="3ft by 10 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 10 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 10 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x10-ortho.jpg" class="card-img-top category-img" alt="3ft by 10 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 10 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 10 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x10-semi.jpg" class="card-img-top category-img" alt="3ft by 10 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 10 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 10 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x12-normal.jpg" class="card-img-top category-img" alt="3ft by 12 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 12 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 12 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x12-ortho.jpg" class="card-img-top category-img" alt="3ft by 12 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 12 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 12 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x12-semi.jpg" class="card-img-top category-img" alt="3ft by 12 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 12 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 12 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x14-normal.jpg" class="card-img-top category-img" alt="3ft by 14 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 14 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 14 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x14-ortho.jpg" class="card-img-top category-img" alt="3ft by 14 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 14 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 14 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x14-semi.jpg" class="card-img-top category-img" alt="3ft by 14 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 14 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 14 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x16-normal.jpg" class="card-img-top category-img" alt="3ft by 16 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 16 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 16 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x16-ortho.jpg" class="card-img-top category-img" alt="3ft by 16 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 16 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 16 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x16-semi.jpg" class="card-img-top category-img" alt="3ft by 16 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 16 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 16 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x18-normal.jpg" class="card-img-top category-img" alt="3ft by 18 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 18 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 18 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x18-ortho.jpg" class="card-img-top category-img" alt="3ft by 18 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 18 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 18 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x18-semi.jpg" class="card-img-top category-img" alt="3ft by 18 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 18 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 18 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x20-normal.jpg" class="card-img-top category-img" alt="3ft by 20 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 20 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 20 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x20-ortho.jpg" class="card-img-top category-img" alt="3ft by 20 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 20 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 20 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="3x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/3x20-semi.jpg" class="card-img-top category-img" alt="3ft by 20 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">3ft by 20 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="3ft by 20 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x6-normal.jpg" class="card-img-top category-img" alt="4½ft by 6 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 6 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 6 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x6-ortho.jpg" class="card-img-top category-img" alt="4½ft by 6 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 6 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 6 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x6-semi.jpg" class="card-img-top category-img" alt="4½ft by 6 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 6 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 6 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x8-normal.jpg" class="card-img-top category-img" alt="4½ft by 8 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 8 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 8 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x8-ortho.jpg" class="card-img-top category-img" alt="4½ft by 8 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 8 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 8 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x8-semi.jpg" class="card-img-top category-img" alt="4½ft by 8 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 8 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 8 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x10-normal.jpg" class="card-img-top category-img" alt="4½ft by 10 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 10 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 10 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x10-ortho.jpg" class="card-img-top category-img" alt="4½ft by 10 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 10 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 10 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x10-semi.jpg" class="card-img-top category-img" alt="4½ft by 10 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 10 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 10 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x12-normal.jpg" class="card-img-top category-img" alt="4½ft by 12 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 12 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 12 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x12-ortho.jpg" class="card-img-top category-img" alt="4½ft by 12 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 12 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 12 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x12-semi.jpg" class="card-img-top category-img" alt="4½ft by 12 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 12 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 12 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x14-normal.jpg" class="card-img-top category-img" alt="4½ft by 14 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 14 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 14 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x14-ortho.jpg" class="card-img-top category-img" alt="4½ft by 14 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 14 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 14 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x14-semi.jpg" class="card-img-top category-img" alt="4½ft by 14 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 14 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 14 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x16-normal.jpg" class="card-img-top category-img" alt="4½ft by 16 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 16 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 16 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x16-ortho.jpg" class="card-img-top category-img" alt="4½ft by 16 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 16 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 16 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x16-semi.jpg" class="card-img-top category-img" alt="4½ft by 16 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 16 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 16 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x18-normal.jpg" class="card-img-top category-img" alt="4½ft by 18 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 18 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 18 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x18-ortho.jpg" class="card-img-top category-img" alt="4½ft by 18 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 18 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 18 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x18-semi.jpg" class="card-img-top category-img" alt="4½ft by 18 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 18 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 18 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x20-normal.jpg" class="card-img-top category-img" alt="4½ft by 20 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 20 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 20 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x20-ortho.jpg" class="card-img-top category-img" alt="4½ft by 20 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 20 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 20 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="4.5x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/4.5x20-semi.jpg" class="card-img-top category-img" alt="4½ft by 20 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">4½ft by 20 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="4½ft by 20 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x6-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 6 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 6 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 6 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x6-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 6 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 6 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 6 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x6-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 6 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 6 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 6 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x8-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 8 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 8 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 8 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x8-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 8 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 8 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 8 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x8-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 8 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 8 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 8 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x10-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 10 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 10 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 10 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x10-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 10 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 10 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 10 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x10-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 10 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 10 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 10 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x12-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 12 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 12 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 12 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x12-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 12 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 12 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 12 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x12-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 12 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 12 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 12 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x14-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 14 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 14 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 14 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x14-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 14 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 14 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 14 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x14-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 14 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 14 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 14 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x16-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 16 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 16 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 16 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x16-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 16 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 16 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 16 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x16-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 16 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 16 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 16 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x18-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 18 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 18 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 18 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x18-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 18 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 18 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 18 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x18-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 18 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 18 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 18 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x20-normal.jpg" class="card-img-top category-img" alt="6ft by 6ft by 20 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 20 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 20 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x20-ortho.jpg" class="card-img-top category-img" alt="6ft by 6ft by 20 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 20 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 20 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x6x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x6x20-semi.jpg" class="card-img-top category-img" alt="6ft by 6ft by 20 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 6ft by 20 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 6ft by 20 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x6-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 6 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 6 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 6 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x6-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 6 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 6 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 6 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x6">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x6-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 6 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 6 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 6 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x8-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 8 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 8 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 8 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x8-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 8 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 8 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 8 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x8">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x8-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 8 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 8 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 8 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x10-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 10 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 10 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 10 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x10-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 10 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 10 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 10 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x10">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x10-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 10 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 10 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 10 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x12-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 12 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 12 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 12 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x12-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 12 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 12 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 12 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x12">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x12-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 12 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 12 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 12 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x14-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 14 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 14 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 14 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x14-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 14 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 14 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 14 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x14">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x14-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 14 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 14 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 14 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x16-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 16 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 16 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 16 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x16-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 16 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 16 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 16 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x16">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x16-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 16 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 16 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 16 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x18-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 18 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 18 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 18 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x18-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 18 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 18 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 18 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x18">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x18-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 18 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 18 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 18 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x20-normal.jpg" class="card-img-top category-img" alt="6ft by 7ft by 20 inches, normal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 20 inches, normal</h2>
+            <p>Our regular mattress for everyday sleep.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 20 inches, normal">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x20-ortho.jpg" class="card-img-top category-img" alt="6ft by 7ft by 20 inches, orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 20 inches, orthopaedic</h2>
+            <p>A firmer mattress for extra support.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 20 inches, orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="6x7x20">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6x7x20-semi.jpg" class="card-img-top category-img" alt="6ft by 7ft by 20 inches, semi-orthopaedic" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">6ft by 7ft by 20 inches, semi-orthopaedic</h2>
+            <p>Medium firm, between normal and orthopaedic.</p>
+            <button class="btn btn-hero add-to-cart" data-name="6ft by 7ft by 20 inches, semi-orthopaedic">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="other">
+        <div class="card h-100 shadow-sm">
+          <img src="images/pillow.jpg" class="card-img-top category-img" alt="Pillow" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">Pillow</h2>
+            <p>Soft support for your head and neck.</p>
+            <button class="btn btn-hero add-to-cart" data-name="Pillow">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="other">
+        <div class="card h-100 shadow-sm">
+          <img src="images/velvet.jpg" class="card-img-top category-img" alt="Velvet" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">Velvet</h2>
+            <p>Smooth fabric for chairs and cushions.</p>
+            <button class="btn btn-hero add-to-cart" data-name="Velvet">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product" data-size="other">
+        <div class="card h-100 shadow-sm">
+          <img src="images/castor.jpg" class="card-img-top category-img" alt="Castors" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Photo'">
+          <div class="card-body">
+            <h2 class="h5">Castors</h2>
+            <p>Wheels for chairs and other furniture.</p>
+            <button class="btn btn-hero add-to-cart" data-name="Castors">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cart">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Your cart</h5>
+      <button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p id="empty-message">Your cart is empty.</p>
+      <ul id="cart-items" class="list-group mb-3"></ul>
+      <button id="checkout" class="btn btn-hero w-100">Send order on WhatsApp</button>
+    </div>
+  </div>
+
+  <footer class="my-footer py-4">
+    <div class="container">
+      <h5>Lalisa Multiventures</h5>
+      <p>Papo Olomi area. Call 08067245374 or 08037429212.</p>
+      <p class="small mb-0">© 2026 Lalisa Multiventures. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Your script.js goes here later -->
+</body>
+</html>
