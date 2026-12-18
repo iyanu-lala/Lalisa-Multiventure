@@ -1,0 +1,231 @@
+/* auth.css: shared by signup.html and login.html */
+:root {
+  --green: #0b4d3b;
+  --green-dark: #083a2d;
+  --gold: #ffc857;
+  --cream: #f6f4ef;
+  --ink: #1d2b26;
+  --muted: #5d6b66;
+  --error: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Figtree", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+/* Mobile first: image panel on top, form below */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.auth-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 11rem;
+  padding: 2rem 1.75rem;
+  color: #fff;
+  background:
+    linear-gradient(rgba(8, 58, 45, .78), rgba(8, 58, 45, .9)),
+    url("images/matress1.jpg") center / cover,
+    var(--green);
+}
+
+/* The mattress-stitch line: the one memorable detail */
+.auth-side::after {
+  content: "";
+  position: absolute;
+  inset: .75rem;
+  border: 2px dashed rgba(255, 200, 87, .75);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.brand {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.auth-pitch h2 {
+  margin: 0 0 .75rem;
+  max-width: 16ch;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.auth-pitch p {
+  display: none;
+  margin: 0;
+  max-width: 34ch;
+  color: #d5e3dd;
+  line-height: 1.5;
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.auth-card { width: 100%; max-width: 26rem; }
+
+.auth-card h1 {
+  margin: 0 0 .25rem;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.9rem;
+  color: var(--green);
+}
+
+.auth-sub { margin: 0 0 1.75rem; color: var(--muted); }
+
+.field { margin-bottom: 1.1rem; }
+
+.field label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: .8rem .9rem;
+  font: inherit;
+  background: #fff;
+  border: 1.5px solid #cfd8d3;
+  border-radius: 10px;
+  transition: border-color .2s;
+}
+
+.field input::placeholder { color: #93a19b; }
+
+.field input:focus-visible {
+  outline: 3px solid rgba(255, 200, 87, .8);
+  border-color: var(--green);
+}
+
+.form-message {
+  min-height: 1.4rem;
+  margin: 0 0 .9rem;
+  font-size: .9rem;
+  color: var(--error);
+}
+
+.form-message.success { color: var(--green); }
+
+.btn-auth {
+  width: 100%;
+  padding: .9rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--green);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.btn-auth:hover { background: var(--gold); color: var(--green); }
+.btn-auth:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.auth-switch {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+.auth-switch a { color: var(--green); font-weight: 700; }
+
+/* Desktop: image panel on the left, form on the right */
+@media (min-width: 900px) {
+  .auth { grid-template-columns: 5fr 6fr; }
+  .auth-side { min-height: 100vh; padding: 3rem; }
+  .auth-side::after { inset: 1.25rem; }
+  .auth-pitch p { display: block; }
+  .auth-main { padding: 3rem; }
+}
+
+/* Compact signup form */
+.auth-main {
+  padding: 1rem 1.25rem;
+}
+
+.auth-card {
+  max-width: 25rem;
+}
+
+.auth-card h1 {
+  font-size: 1.65rem;
+}
+
+.auth-sub {
+  margin-bottom: 1rem;
+}
+
+.field {
+  margin-bottom: .7rem;
+}
+
+.field label {
+  margin-bottom: .2rem;
+}
+
+.field input {
+  padding: .65rem .8rem;
+}
+
+#password-requirements p {
+  margin: .2rem 0;
+  font-size: .8rem;
+}
+
+.form-message {
+  min-height: 1rem;
+  margin-bottom: .5rem;
+}
+
+.btn-auth {
+  padding: .75rem;
+}
+
+.auth-switch {
+  margin-top: .8rem;
+}
+
+/* Fit the form neatly on desktop */
+@media (min-width: 900px) {
+  .auth-main {
+    padding: 1rem 2rem;
+  }
+
+  .auth-card {
+    max-width: 25rem;
+  }
+}
+.form-message {
+    display: none;
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #b3261e;
+    background: #fdebea;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+

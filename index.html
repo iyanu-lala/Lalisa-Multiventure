@@ -102,6 +102,13 @@
     <p class="text-center small mb-0">© 2026 Lalisa Multiventures. All rights reserved.</p>
   </div>
 </footer>
-  <script></script>
+  <script>
+    let customerName = document.getElementById("customerName")
+    let welcomeBtn = document.getElementById("welcomeBtn");
+    let result = document.getElementById("result")
+   welcomeBtn.addEventListener("click", function(){
+    result.textContent = "Welcome to Lalisa," + customerName + "!";
+   });
+  </script>
 </body>
 </html>
